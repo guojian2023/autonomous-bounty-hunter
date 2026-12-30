@@ -1,0 +1,17 @@
+{
+  "evm_address": "0xYOUR_EVM_ADDRESS",
+  "solana_address": "YOUR_SOLANA_ADDRESS",
+  "supported_chains": [
+    "EVM",
+    "Solana"
+  ],
+  "supported_tokens": [
+    "USDC",
+    "USDT",
+    "USDG",
+    "DAI",
+    "ETH",
+    "SOL"
+  ],
+  "notes": "Copy to local_payout.json (git-ignored). Never auto-publish wallet addresses."
+}

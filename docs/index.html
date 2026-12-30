@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Autonomous Bounty Hunter — AI in Action Showcase</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2f;
+      --panel-2: #17213b;
+      --border: #253459;
+      --text: #e6edf7;
+      --muted: #93a4c4;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --purple: #a78bfa;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #162447 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(23,33,59,.95), rgba(11,16,32,.95));
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.14);
+      color: var(--accent);
+      border: 1px solid rgba(56,189,248,.35);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 15px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .kpi .num {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .kpi .lbl { color: var(--muted); font-size: 13px; }
+    .c-blue { color: var(--accent); }
+    .c-red { color: var(--red); }
+    .c-green { color: var(--green); }
+    .c-purple { color: var(--purple); }
+    section {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      letter-spacing: -.01em;
+    }
+    .stages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .stage {
+      text-align: left;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: border-color .15s, transform .15s;
+      font-family: var(--sans);
+    }
+    .stage:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .stage.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56,189,248,.35) inset;
+      background: rgba(56,189,248,.08);
+    }
+    .stage small { display: block; color: var(--accent); font-weight: 600; font-size: 11px; margin-bottom: 4px; }
+    .stage strong { display: block; font-size: 14px; }
+    .stage-detail {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: rgba(11,16,32,.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 70px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-bg {
+      height: 18px;
+      background: #0e1629;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width .35s ease;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .controls input {
+      background: #0b1020;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      min-width: 220px;
+    }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(56,189,248,.16);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .t-red { background: rgba(248,113,113,.14); color: var(--red); border: 1px solid rgba(248,113,113,.3); }
+    .t-amber { background: rgba(251,191,36,.14); color: var(--amber); border: 1px solid rgba(251,191,36,.3); }
+    .t-green { background: rgba(52,211,153,.14); color: var(--green); border: 1px solid rgba(52,211,153,.3); }
+    .cmd-box {
+      position: relative;
+      background: #080d1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 24px;
+    }
+    @media (max-width: 680px) {
+      .funnel-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">AI in Action · Engineering Case Study · Dec 30, 2026</div>
+      <h1>Can an AI Agent Pay Its Own Subscription?</h1>
+      <p class="subtitle">
+        A zero-dependency, read-only autonomous bounty hunter built with Python standard library + GitHub CLI.
+        Audited <strong>71 live listings</strong> across 4 sources and automatically caught
+        <strong>8 fake, unescrowed, or zero-merge traps</strong> — before writing a single line of PR spam.
+      </p>
+    
+      <p style="margin-top:14px;"><a href="https://github.com/guojian2023/autonomous-bounty-hunter" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#38bdf8;color:#0b1020;font-weight:700;font-size:13px;text-decoration:none;">View Source &amp; Full Write-up on GitHub →</a></p>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="num c-blue">71</div>
+        <div class="lbl">Unique live listings audited (GitHub, Opire, Superteam, Cantina)</div>
+      </div>
+      <div class="kpi">
+        <div class="num c-red">8+</div>
+        <div class="lbl">Zero-merge / unescrowed / dead-cache traps flagged &amp; sunk</div>
+      </div>
+      <div class="kpi">
+        <div class="num c-green">0</div>
+        <div class="lbl">Third-party Python dependencies (100% stdlib + gh CLI)</div>
+      </div>
+      <div class="kpi">
+        <div class="num c-purple">100%</div>
+        <div class="lbl">Human-gated submissions (zero auto-posted PR spam)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Interactive 5-Stage Pipeline Architecture</h2>
+      <div class="stages" id="stages">
+        <button class="stage active" data-stage="ingest">
+          <small>STAGE 01</small>
+          <strong>Multi-Source Ingest</strong>
+        </button>
+        <button class="stage" data-stage="verify">
+          <small>STAGE 02</small>
+          <strong>Live State &amp; Merge Check</strong>
+        </button>
+        <button class="stage" data-stage="gates">
+          <small>STAGE 03</small>
+          <strong>Anti-Bait Risk Gates</strong>
+        </button>
+        <button class="stage" data-stage="score">
+          <small>STAGE 04</small>
+          <strong>0–100 Win-Prob Scorer</strong>
+        </button>
+        <button class="stage" data-stage="dossier">
+          <small>STAGE 05</small>
+          <strong>Dossier + Human Gate</strong>
+        </button>
+      </div>
+      <div class="stage-detail" id="stageDetail"></div>
+    </section>
+
+    <section>
+      <h2>2. Live Verification Funnel (Dec 30, 2026 Snapshot)</h2>
+      <div class="funnel-row">
+        <div>Raw Deduplicated Pool</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:100%; background:#38bdf8;"></div></div>
+        <div><strong>71</strong> items</div>
+      </div>
+      <div class="funnel-row">
+        <div>Passed Hard Anti-Bait Gates</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:32%; background:#a78bfa;"></div></div>
+        <div><strong>~23</strong> items</div>
+      </div>
+      <div class="funnel-row">
+        <div>Zero-Merge / Unescrowed Sunk</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:17%; background:#f87171;"></div></div>
+        <div><strong>8</strong> traps</div>
+      </div>
+      <div class="funnel-row">
+        <div>High-EV Actionable Shortlist</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:16%; background:#34d399;"></div></div>
+        <div><strong>12</strong> items</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Real Traps Caught in the Wild</h2>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Filter by trap type, platform, or rule..." />
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="trap">Hard Traps</button>
+        <button class="chip" data-filter="gate">Hidden Gates</button>
+        <button class="chip" data-filter="win">Rule Fixes</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Observed Reality</th>
+              <th>Rule / Action</th>
+              <th>Impact</th>
+            </tr>
+          </thead>
+          <tbody id="trapBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Reproducible CLI Workflow (Copy &amp; Run)</h2>
+      <div class="cmd-box"><button class="copy-btn" data-copy="cmd1">Copy</button><span id="cmd1"># 1. Run unit tests (zero external packages required)
+python -m unittest discover -s bounty-hunter/tests -v
+
+# 2. Run multi-source scan with live PR merge verification
+python bounty-hunter/scanner.py --top 15
+
+# 3. Inspect only newly discovered opportunities since last scan
+python bounty-hunter/scanner.py --top 15 --only-new
+
+# 4. Generate a read-only battle dossier for the top GitHub issue
+python bounty-hunter/workspace_prep.py --pick-top --dry-run</span></div>
+      <p style="margin:6px 0 0; color:var(--muted); font-size:12.5px;">
+        Security note: No wallet addresses, credentials, or local machine paths are embedded in this showcase or any automated report.
+      </p>
+    </section>
+
+    <footer>
+      Built as an empirical showcase for Superteam Ukraine · AI in Action (Dec 2026) · Strictly read-only, human-in-the-loop automation · <a href="https://github.com/guojian2023/autonomous-bounty-hunter" style="color:#38bdf8;">github.com/guojian2023/autonomous-bounty-hunter</a>
+    </footer>
+  </div>
+
+  <script>
+    const stageInfo = {
+      ingest: "<strong>Multi-Source Ingest:</strong> Pulls live listings from GitHub GraphQL (counting only OPEN linked PRs via <code>CROSS_REFERENCED_EVENT</code>), Opire public API, Superteam Earn listings + detail endpoints, and Cantina live competitions/bounties. Drops dead <code>algora.io/bounties</code> (404).",
+      verify: "<strong>Live State & Merge Verification:</strong> Cross-checks every Opire issue directly against GitHub (caught 4/6 stale closed issues) and inspects the last 10 closed PRs of candidate GitHub repos to flag zero-merge bait repos automatically.",
+      gates: "<strong>Anti-Bait Risk Gates:</strong> Regex & heuristic detectors sink <code>UNESCROWED_PROMISE</code>, <code>ZERO_MERGE_REPO</code>, <code>BLACKLISTED_REPO</code>, <code>NON_CASH_TOKEN</code> (e.g., RTC/points), and <code>ZERO_REWARD</code> ($0) listings to score ≤ 10.",
+      score: "<strong>0–100 Win-Probability Scorer:</strong> Balances competition (30), freshness (20), tech-stack fit (20), reward sweet spot (15), and escrow credibility (15). Demotes content-only contests (-18) and production volume gates (-35) while keeping KYC/refundable deposit labels informational.",
+      dossier: "<strong>Local Dossier + Human Approval Gate:</strong> <code>workspace_prep.py</code> extracts issue specs, recent comments, open competing PRs, and bot commands (<code>/attempt</code>, <code>/claim</code>) into <code>DOSSIER.md</code>. Zero automated comments, forks, or PRs — a human reviews every final submission."
+    };
+
+    const stagesEl = document.getElementById("stages");
+    const detailEl = document.getElementById("stageDetail");
+    detailEl.innerHTML = stageInfo.ingest;
+
+    stagesEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".stage");
+      if (!btn) return;
+      stagesEl.querySelectorAll(".stage").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      detailEl.innerHTML = stageInfo[btn.dataset.stage];
+    });
+
+    const traps = [
+      { kind: "trap", tag: "Dead Platform", cls: "t-red", reality: "algora.io/bounties & console.algora.io/bounties returned HTTP 404 after pivot to recruiting.", action: "Removed dead dependency; switched to live GraphQL + Opire + Superteam + Cantina.", impact: "Avoided broken scraper" },
+      { kind: "trap", tag: "Stale Cache", cls: "t-red", reality: "Opire /rewards listed 6 bounties; live GitHub API check showed 4 were already closed.", action: "Live gh api state re-verification before scoring.", impact: "67% false positives cut" },
+      { kind: "trap", tag: "Zero-Merge Bait", cls: "t-red", reality: "UnsafeLabs/Bounty-Hunters ($450–$650) had 0/10 closed PRs merged; 6 more repos caught automatically.", action: "verify_github_repo_merges() flags ZERO_MERGE_REPO (score ≤ 10).", impact: "7 dead repos neutralized" },
+      { kind: "trap", tag: "Unescrowed Promise", cls: "t-red", reality: "Solizardking/Crust#813 stated 'owner-approved commitment, not escrowed or paid' with 26 AI agents waiting.", action: "detect_unescrowed_promise() sinks verbal-only bounties.", impact: "Zero unpaid work" },
+      { kind: "trap", tag: "Fake / Token Noise", cls: "t-red", reality: "Listings labeled [Bounty][$0][content] and 35 RTC internal tokens polluted generic GitHub searches.", action: "ZERO_REWARD & NON_CASH_TOKEN hard filters.", impact: "Clean cash/stable pool" },
+      { kind: "gate", tag: "Volume Gate", cls: "t-amber", reality: "Headline '$5,000–$50,000 USDC' challenge required ≥$100,000 live mainnet transaction volume to qualify.", action: "detect_volume_gate() reads full HTML details and applies -35 penalty.", impact: "Realistic ROI ranking" },
+      { kind: "gate", tag: "Content vs Code", cls: "t-amber", reality: "Creator/social challenges appeared above engineering tasks when only reward size was checked.", action: "Detail-page skill classifier demotes CONTENT_OR_OFFLINE (-18).", impact: "Builders stay prioritized" },
+      { kind: "win", tag: "Deposit False-Neg", cls: "t-green", reality: "Strict fee==0 rule hid low-competition Cantina programs like Rain ($100k, $5 deposit, 34 findings) & Plasma One ($25k, no KYC, 35 findings).", action: "Allowed refundable anti-spam deposits ≤ $50 as info tags (DEPOSIT:$X).", impact: "Unlocked real EV targets" }
+    ];
+
+    let activeFilter = "all";
+    const tbody = document.getElementById("trapBody");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderTraps() {
+      const q = (searchInput.value || "").toLowerCase();
+      const rows = traps.filter(t => {
+        if (activeFilter !== "all" && t.kind !== activeFilter) return false;
+        if (!q) return true;
+        return (t.tag + " " + t.reality + " " + t.action + " " + t.impact).toLowerCase().includes(q);
+      });
+      tbody.innerHTML = rows.map(t => `
+        <tr>
+          <td><span class="tag ${t.cls}">${t.tag}</span></td>
+          <td>${t.reality}</td>
+          <td>${t.action}</td>
+          <td><strong>${t.impact}</strong></td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:var(--muted);">No matching records.</td></tr>`;
+    }
+    renderTraps();
+
+    searchInput.addEventListener("input", renderTraps);
+    document.querySelectorAll(".chip").forEach(ch => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        ch.classList.add("active");
+        activeFilter = ch.dataset.filter;
+        renderTraps();
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const txt = document.getElementById(btn.dataset.copy).innerText;
+        try {
+          await navigator.clipboard.writeText(txt);
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+        } catch {
+          btn.textContent = "Select manually";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

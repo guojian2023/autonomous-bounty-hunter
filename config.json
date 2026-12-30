@@ -1,0 +1,52 @@
+{
+  "preferred_languages": [
+    "Python",
+    "TypeScript",
+    "JavaScript",
+    "Java",
+    "Go",
+    "Rust",
+    "Solidity"
+  ],
+  "min_stars": 20,
+  "min_amount_usd": 30,
+  "max_comments": 50,
+  "max_open_prs": 2,
+  "cash_currencies": [
+    "USD",
+    "USDC",
+    "USDT",
+    "USDG",
+    "DAI",
+    "ETH",
+    "SOL",
+    "EUR"
+  ],
+  "lookback_days": 45,
+  "blacklisted_repos": [
+    "Scottcjn/rustchain-bounties",
+    "zhangjiayang6835-cyber/bounty-plaza",
+    "relayhop/sn-monetization-runtime",
+    "SecureBananaLabs/bug-bounty",
+    "ClankerNation/OpenAgents",
+    "UnsafeLabs/Bounty-Hunters",
+    "Solizardking/Crust"
+  ],
+  "payout_channels": {
+    "cantina_usdc": true,
+    "superteam_usdc": true,
+    "opire_crypto": true,
+    "github_direct": true,
+    "expensify_upwork": false
+  },
+  "expensify_max_comments": 200,
+  "scan_limits": {
+    "github_per_query": 30,
+    "opire_timeout_sec": 10,
+    "superteam_timeout_sec": 10,
+    "cantina_timeout_sec": 15,
+    "cantina_max_bounties": 10,
+    "cantina_max_deposit_usd": 50,
+    "merge_check_max_repos": 10
+  }
+}
